@@ -81,6 +81,9 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
+    # The grader reads /output as another user, so the file must be
+    # world-readable whatever umask the sandbox starts with.
+    os.chmod("/output/entry.txt", 0o644)
     with open("/output/entry.txt", "rb") as f:
         if f.read().decode("utf-8") != ENTRY:
             raise ValueError("written entry does not match the recipe")
